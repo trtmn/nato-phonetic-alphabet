@@ -12,7 +12,7 @@ install: ## Install the package in development mode
 	$(PIP) install -e .
 
 install-dev: ## Install development dependencies
-	$(PIP) install -r requirements-dev.txt
+	uv sync --extra dev
 
 test: ## Run tests with coverage
 	$(PYTHON) -m pytest tests/ -v --cov=src/nato_phonetic --cov-report=term-missing
@@ -32,6 +32,7 @@ clean: ## Clean up build artifacts
 	rm -rf build/
 	rm -rf dist/
 	rm -rf *.egg-info/
+	rm -rf src/*.egg-info/
 	rm -rf .pytest_cache/
 	rm -rf htmlcov/
 	rm -f .coverage
@@ -45,15 +46,15 @@ demo: ## Run a quick demo of the CLI
 	@echo ""
 	phonetic spell "HELLO"
 
-# Version bumping commands
+# Version bumping (single source: pyproject.toml via uv)
 bump-patch: ## Bump patch version (0.1.0 -> 0.1.1)
-	.venv/bin/bump-my-version bump patch
+	uv version patch
 
 bump-minor: ## Bump minor version (0.1.0 -> 0.2.0)
-	.venv/bin/bump-my-version bump minor
+	uv version minor
 
 bump-major: ## Bump major version (0.1.0 -> 1.0.0)
-	.venv/bin/bump-my-version bump major
+	uv version major
 
 # Hatch commands
 hatch-build: ## Build package using Hatch

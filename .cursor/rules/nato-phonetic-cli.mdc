@@ -20,8 +20,7 @@ nato-phonetic-alphabet/
 ├── src/                   # Source code directory
 │   └── nato_phonetic/     # Main package directory
 ├── tests/                 # Test files
-├── requirements.txt       # Python dependencies
-├── pyproject.toml         # Project configuration
+├── pyproject.toml         # Project configuration & dependencies
 └── README.md             # Project documentation
 ```
 
@@ -46,10 +45,8 @@ The main CLI entry point is `nato-phonetic` with the following commands:
 - Activate with: `source .venv/bin/activate` (macOS/Linux) or `.venv\Scripts\activate` (Windows)
 
 ### Installation Process
-1. Create virtual environment: `python3.11 -m venv .venv`
-2. Activate virtual environment
-3. Install dependencies: `pip install -r requirements.txt`
-4. Install CLI: `pip install -e .`
+1. Create virtual environment: `uv venv .venv`
+2. Install dependencies and CLI: `uv sync` (or `uv sync --extra dev` for dev tools)
 
 ### Testing
 - Use pytest for testing

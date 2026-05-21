@@ -1,6 +1,8 @@
 """NATO Phonetic Alphabet CLI package."""
 
-__version__ = "0.2.0"
+from importlib.metadata import version
+
+__version__ = version("phonetic-nato")
 __author__ = "trtmn"
 __email__ = "trtmn@trtmn.io"
 

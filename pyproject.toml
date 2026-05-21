@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "phonetic-nato"
-version = "0.2.0"
+version = "0.3.0"
 description = "A beautiful CLI for the NATO phonetic alphabet built with Python, Click, and Rich"
 readme = "README.md"
 license = {file = "LICENSE"}
@@ -23,6 +23,7 @@ classifiers = [
 requires-python = ">=3.11"
 dependencies = [
     "click>=8.0.0",
+    "ollama>=0.6.1",
     "rich>=13.0.0",
 ]
 
@@ -40,8 +41,8 @@ phonetic = "nato_phonetic.__main__:main"
 
 [project.urls]
 Homepage = "https://trtmn.io/nato-phonetic-alphabet"
-Repository = "https://codeberg.org/trtmn/nato-phonetic-alphabet"
-Issues = "https://codeberg.org/trtmn/nato-phonetic-alphabet/issues"
+Repository = "https://github.com/trtmn/nato-phonetic-alphabet"
+Issues = "https://github.com/trtmn/nato-phonetic-alphabet/issues"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/nato_phonetic"]
@@ -53,8 +54,6 @@ include = [
     "/README.md",
     "/LICENSE",
     "/pyproject.toml",
-    "/requirements.txt",
-    "/requirements-dev.txt",
 ]
 
 [tool.black]
@@ -75,12 +74,19 @@ extend-exclude = '''
 )/
 '''
 
+[tool.coverage.report]
+exclude_also = [
+    "if __name__ == .__main__.:",
+]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 python_files = ["test_*.py"]
 python_classes = ["Test*"]
 python_functions = ["test_*"]
 addopts = [
+    "-v",
+    "--tb=short",
     "--strict-markers",
     "--strict-config",
     "--cov=src/nato_phonetic",
@@ -108,45 +114,10 @@ module = [
     "click.*",
     "rich.*",
 ]
-ignore_missing_imports = true
+ignore_missing_imports = true 
 
-[tool.bumpversion]
-current_version = "0.2.0"
-parse = "(?P<major>\\d+)\\.(?P<minor>\\d+)\\.(?P<patch>\\d+)"
-serialize = ["{major}.{minor}.{patch}"]
-
-[[tool.bumpversion.files]]
-filename = "pyproject.toml"
-search = 'version = "{current_version}"'
-replace = 'version = "{new_version}"'
-
-[[tool.bumpversion.files]]
-filename = "src/nato_phonetic/__init__.py"
-search = '__version__ = "{current_version}"'
-replace = '__version__ = "{new_version}"'
-
-[[tool.bumpversion.files]]
-filename = "src/nato_phonetic/cli.py"
-search = 'PROJECT_VERSION = "{current_version}"'
-replace = 'PROJECT_VERSION = "{new_version}"'
-
-[tool.bumpversion.part.major]
-optional_value = 1
-first_value = 0
-serialize = ["{value}"]
-search = "(?P<major>\\d+)\\.(?P<minor>\\d+)\\.(?P<patch>\\d+)"
-replace = "{new_major}.{new_minor}.{new_patch}"
-
-[tool.bumpversion.part.minor]
-optional_value = 1
-first_value = 0
-serialize = ["{value}"]
-search = "(?P<major>\\d+)\\.(?P<minor>\\d+)\\.(?P<patch>\\d+)"
-replace = "{new_major}.{new_minor}.{new_patch}"
-
-[tool.bumpversion.part.patch]
-optional_value = 1
-first_value = 0
-serialize = ["{value}"]
-search = "(?P<major>\\d+)\\.(?P<minor>\\d+)\\.(?P<patch>\\d+)"
-replace = "{new_major}.{new_minor}.{new_patch}" 
+[dependency-groups]
+dev = [
+    "pytest>=9.0.2",
+    "pytest-cov>=7.0.0",
+]
